@@ -1,4 +1,4 @@
-# parboil
+# Parboil - Project Boilerplate Generator
 
 ## Introduction
 
