@@ -1,5 +1,7 @@
 # How to create templates
 
+## A first example
+
 Project templates are folders with a simple structure:
 
 ```
@@ -35,3 +37,29 @@ date:{% time '%c' %}
 ```
 
 This lets **parboil** know, that the user should enter a title when the template is used. The value entered by the user is then parsed into the `.md` file above.
+
+## project.json
+
+The `project.json` file is required to let **parboil** know, that the folder is a project template. Even, if it contains no other information. An empty `project.json` file is still valid.
+
+For most templates the project file defines the fields, that the user needs to input to generate the template files. But it can also define more complex actions like renaming files.
+
+The basic structure of a project file is
+
+```
+{
+    "fields": {
+        // Field descriptions
+    }
+}
+```
+
+The `fields` key is a dict of field keys, that should dynamically be replaced in all template files and filenames. The values are the defaults to suggest tu the user.
+
+## Template files
+
+## Renaming files
+
+## Includes
+
+## Advanced usage
