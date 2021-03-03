@@ -54,7 +54,7 @@ The basic structure of a project file is
 }
 ```
 
-The `fields` key is a dict of field keys, that should dynamically be replaced in all template files and filenames. The values are the defaults to suggest tu the user.
+The `fields` key is a dict of field keys, that should dynamically be replaced in all template files and filenames. The values are the defaults to suggest to the user.
 
 ## Template files
 
