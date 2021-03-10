@@ -16,6 +16,11 @@ boil uninstall <templatename>
 
 ## list
 
+```bash
+boil list
+boil list -p
+```
+
 ## update
 
 ## How to write templates
