@@ -4,7 +4,14 @@
 
 ## Commands
 
+Use `boil --help` to show all available commands. Or view help for a specific command with `boil <command> --help`. `boil --version` shows version information.
+
 ## General options
+
+The following options can always be passed to the `boil` command to change the configuration file or path to the local repository.
+
+- `-c` / `--config <filepath>` - Passes a config file to use for this run instead of the default (`~/.config/parboil/config.json`).
+- `--tpldir <dirpath>` - Sets the local repository path to load project templates from.
 
 ## install / uninstall
 
@@ -42,7 +49,7 @@ The `list` command will show all available project templates in the local reposi
     ⎪     name     ⎪         created          ⎪         updated          ⎪
     |--------------⎪--------------------------⎪--------------------------|
     | pbt          | Sun Mar  7 16:25:00 2021 | Tue Mar  9 08:36:10 2021 |
-    | test         | Wed Mar 10 14:33:42 2021 |                    never |
+    | python       | Wed Mar 10 14:33:42 2021 |                    never |
 ```
 
 Add the `-p` flag to just list the templates one per line.
@@ -50,7 +57,7 @@ Add the `-p` flag to just list the templates one per line.
 ```bash
 ~$ boil list -p
 pbt
-test
+python
 ```
 
 ## update
