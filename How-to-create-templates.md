@@ -58,7 +58,27 @@ The `fields` key is a dict of field keys, that should dynamically be replaced in
 
 ## Template files
 
-## Renaming files
+### Renaming files
+
+### Keeping empty files
+
+Parboil will by default not generate empty files. This creates cleaner project boilerplates and allows for the conditional creation of different project versions. For example consider a boolean field `Version` that is entered by the user and two template files:
+
+**version-a.py**
+```
+{% if Version %}
+My content for version A
+{% endif %}
+```
+
+**version-b.py**
+```
+{% if Version %}
+My content for version B
+{% endif %}
+```
+
+Depending on the value of `Version` either the file `version-a.py` or `version-b.py` is empty and will not be generated. You end up with a boilerplate of one file in either version a or b.
 
 ## Includes
 
