@@ -66,6 +66,8 @@ Next to the `template` folder you can create an `includes` folder. Files placed 
 
 ### Extending a base template
 
-
-
 ## Advanced usage
+
+### File selection
+
+### Including additional templates
