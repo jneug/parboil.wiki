@@ -15,11 +15,11 @@ This defines a template named `blog-article` that creates a file named with the 
 
 ```
 ---
-title:{{ Title|titlecase }}
+title:{{ Title|title }}
 date:{% time '%c' %}
 ---
 
-# {{ Title|titlecase }}
+# {{ Title|title }}
 
 
 ```
