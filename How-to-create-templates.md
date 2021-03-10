@@ -1,5 +1,3 @@
-# How to create templates
-
 ## A first example
 
 Project templates are folders with a simple structure:
