@@ -64,14 +64,14 @@ The `fields` key is a dict of field keys, that should dynamically be replaced in
 
 Parboil will by default not generate empty files. This creates cleaner project boilerplates and allows for the conditional creation of different project versions. For example consider a boolean field `Version` that is entered by the user and two template files:
 
-**version-a.py**
+File `version-a.py`
 ```
 {% if Version %}
 My content for version A
 {% endif %}
 ```
 
-**version-b.py**
+File `version-b.py`
 ```
 {% if Version %}
 My content for version B
@@ -79,6 +79,28 @@ My content for version B
 ```
 
 Depending on the value of `Version` either the file `version-a.py` or `version-b.py` is empty and will not be generated. You end up with a boilerplate of one file in either version a or b.
+
+Sometimes this is not the desired behavior. For example your project template might look like this:
+
+```
+template
+  test
+    .gitkeep
+  package.py
+project.json
+```
+
+`.gitkeep` is an empty file by design, but Parboil will skip it anyway. To keep the file in the final boilerplate output, add the following to `project.json`:
+
+```
+{
+  "files": {
+    "test/.gitkeep": {
+      "keep": true
+    }
+  }
+}
+```
 
 ## Includes
 
