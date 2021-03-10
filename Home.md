@@ -4,7 +4,17 @@
 
 ## Commands
 
+## General options
+
 ## install / uninstall
+
+```bash
+boil install <source> [templatename]
+```
+
+Options:
+- `-f`
+- `-d`
 
 To delete a package from the local repository use the `uninstall` command. This will simply remove the template directory and its content from the repository.
 
@@ -17,6 +27,10 @@ boil uninstall <templatename>
 ```bash
 boil use <templatename> [outdir]
 ```
+
+Options:
+- `-v <key> <value>`
+- `--hard`
 
 ## list
 
