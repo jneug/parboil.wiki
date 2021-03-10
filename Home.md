@@ -33,10 +33,24 @@ Options:
 - `--hard`
 
 ## list
+The `list` command will show all available project templates in the local repository.
 
 ```bash
-boil list
-boil list -p
+~$ boil list
+[i] Listing templates in ~/.config/parboil/templates.
+
+    ⎪     name     ⎪         created          ⎪         updated          ⎪
+    |--------------⎪--------------------------⎪--------------------------|
+    | pbt          | Sun Mar  7 16:25:00 2021 | Tue Mar  9 08:36:10 2021 |
+    | test         | Wed Mar 10 14:33:42 2021 |                    never |
+```
+
+Add the `-p` flag to just list the templates one per line.
+
+```bash
+~$ boil list -p
+pbt
+test
 ```
 
 ## update
