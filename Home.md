@@ -20,8 +20,9 @@ boil install <source> [templatename]
 ```
 
 Options:
-- `-f`
-- `-d`
+- `-f` / `--force` - Omits the confirmation prompt to overwrite an existing template by the same name.
+- `-d` / `--download` - Treats `source` as the name of a GitHub repository instead of a local directory.
+- `-r` / `--repo` - Installs a directory of project templates. Each directory inside `source` is installed to the local repository. For now this implies `-f`. Is `source` a GitHub repository, the templates can't be updated via `boil update`.
 
 To delete a package from the local repository use the `uninstall` command. This will simply remove the template directory and its content from the repository.
 
