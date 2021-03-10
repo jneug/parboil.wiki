@@ -62,4 +62,10 @@ The `fields` key is a dict of field keys, that should dynamically be replaced in
 
 ## Includes
 
+Next to the `template` folder you can create an `includes` folder. Files placed in there are not included by default, but can be included from other template files. This is useful for [template inheritance](https://jinja.palletsprojects.com/en/2.11.x/templates/#template-inheritance) or [template inclusion](https://jinja.palletsprojects.com/en/2.11.x/templates/#include). Just prefix the filename with `includes:` and Parboil will look for it in the `includes` folder.
+
+### Extending a base template
+
+
+
 ## Advanced usage
