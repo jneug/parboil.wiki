@@ -54,6 +54,18 @@ The basic structure of a project file is
 
 The `fields` key is a dict of field keys, that should dynamically be replaced in all template files and filenames. The values are the defaults to suggest to the user.
 
+### Meta values
+
+Parboil provides some metadata to templates about the project in the `BOIL` dict:
+
+- `BOIL.TPLNAME` Name of the current template.
+- `BOIL.RELDIR` Relative path to the directory of the current template file.
+- `BOIL.ABSDIR` Absolute path to the current files directory.
+- `BOIL.OUTDIR` Absolute path to the output directory.
+- `BOIL.OUTNAME` Name of the output directory (last part of `BOIL.OUTDIR`).
+
+### Best practices
+
 ## Template files
 
 ### Renaming files
