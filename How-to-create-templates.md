@@ -63,8 +63,8 @@ Parboil provides some metadata to templates about the project in the `BOIL` dict
 - `BOIL.ABSDIR` Absolute path to the current files directory.
 - `BOIL.OUTDIR` Absolute path to the output directory.
 - `BOIL.OUTNAME` Name of the output directory (last part of `BOIL.OUTDIR`).
-- `BOIL.FILEPATH` Absolute path to the current file.
-- `BOIL.FILENAME` Name of the current template file.
+- `BOIL.FILEPATH` Absolute path to the current file (after parsing).
+- `BOIL.FILENAME` Name of the current template file (after parsing).
 
 ### Best practices
 
