@@ -28,7 +28,7 @@ Options:
 - `-d` / `--download` - Treats `source` as the name of a GitHub repository instead of a local directory.
 - `-r` / `--repo` - Installs a directory of project templates. Each directory inside `source` is installed to the local repository. For now this implies `-f`. Is `source` a GitHub repository, the templates can't be updated via `boil update`.
 
-```bash
+```fish
 ~$ boil install local/path/to/template tpl
 [✓] Installed tpl to local repository
 ```
