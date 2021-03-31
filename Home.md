@@ -43,7 +43,7 @@ Options:
 `use` is the heart of **parboil**. It requests values for each field from the user and compiles the template files into the output directory. If `[outdir]` is omitted, the current working directory is used.
 
 Templates are used in two steps: 
-1. First the required fields are read from `project.json` and parsed. For each field a [prefilled value](#prefilled_values) is looked up and if not given, the user is prompted for a value.
+1. First the required fields are read from `project.json` and parsed. For each field a [prefilled value](#prefilled-values) is looked up and if not given, the user is prompted for a value.
 2. Each file in the `template` directory is renamed properly and compiled with Jinja into the output directory.
 
 ### Prefilled values
