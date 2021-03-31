@@ -30,14 +30,16 @@ Options:
 
 ```
 ~$ boil install local/path/to/template tpl
-[✓] Installed tpl to local repository
+[✓] Installed template tpl
+    Use with boil use tpl
 ```
 
 Templates can be installed from a local directory or an GitHub repository. You can install from GitHub with the repository name (for example `jneug/parboil-template`) by using the `-d` flag. (Otherwise **parboil** will assume `jneug/parboil-template` is a local directory.) If you provide a full repository url (`https://github.com/jneug/parboil`) the `-d` flag is not necessary.
 
 ```
 ~$ boil install -d jneug/parboil-template pbt
-[✓] Installed pbt to local repository
+[✓] Installed template pbt
+    Use with boil use pbt
 ```
 
 An installed template is available to the `use` command as `[templatename]`. If no templatename is given, the templates directory name is used as a name.
@@ -53,6 +55,7 @@ If you want to install a bunch of project templates at once, you can use the `-r
 [✓] Installed flask-project to local repository
 [✓] Installed click-project to local repository
 [✓] Installed pychram-module to local repository
+    Use with boil use <templatename>
 ```
 
 This also works with GitHub:
@@ -62,6 +65,7 @@ This also works with GitHub:
 [✓] Installed ab to local repository
 [✓] Installed cu to local repository
 [✓] Installed kl to local repository
+    Use with boil use <templatename>
 ```
 
 
