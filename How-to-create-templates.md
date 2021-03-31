@@ -5,7 +5,7 @@ Project templates are folders with a simple structure:
 ```
 blog-article
 ├──template
-│  ├──{% time '%Y-%m-%d' %}_{{ Title|sluggify }}.md
+│  └──{% time '%Y-%m-%d' %}_{{ Title|sluggify }}.md
 └──project.json
 ```
 
