@@ -37,8 +37,20 @@ boil use <templatename> [outdir]
 ```
 
 Options:
-- `-v <key> <value>`
-- `--hard`
+- `-v <key> <value>` - Use `<value>` for the field `<key>` without prompting the user for input.
+- `--hard` - Delete the `[outdir]` before generating the template files.
+
+`use` is the heart of **parboil**. It requests values for each field from the user and compiles the template files into the output directory. If `[outdir]` is omitted, the current working directory is used.
+
+Templates are used in two steps: 
+1. First the required fields are read from `project.json` and parsed. For each field a [prefilled value](#prefilled_values) is looked up and if not given, the user is prompted for a value.
+2. Each file in the `template` directory is renamed properly and compiled with Jinja into the output directory.
+
+### Prefilled values
+
+To speed up template creation for commonly used templates, you can provide values for specific keys beforehand, so that **parboil** does not need to ask for input every time. There are two ways to do this:
+1. In your **parboil** config file (usually `~/.config/parboil/config.json`) add a `prefilled` key with a dictionary of key/value pairs.
+2. Pass the key/value pairs to `boil use` with the `-v` option.
 
 ## list
 The `list` command will show all available project templates in the local repository.
