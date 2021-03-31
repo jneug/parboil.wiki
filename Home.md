@@ -28,27 +28,27 @@ Options:
 - `-d` / `--download` - Treats `source` as the name of a GitHub repository instead of a local directory.
 - `-r` / `--repo` - Installs a directory of project templates. Each directory inside `source` is installed to the local repository. For now this implies `-f`. Is `source` a GitHub repository, the templates can't be updated via `boil update`.
 
-```fish
+```
 ~$ boil install local/path/to/template tpl
 [✓] Installed tpl to local repository
 ```
 
 Templates can be installed from a local directory or an GitHub repository. You can install from GitHub with the repository name (for example `jneug/parboil-template`) by using the `-d` flag. (Otherwise **parboil** will assume `jneug/parboil-template` is a local directory.) If you provide a full repository url (`https://github.com/jneug/parboil`) the `-d` flag is not necessary.
 
-```bash
+```
 ~$ boil install -d jneug/parboil-template pbt
 [✓] Installed pbt to local repository
 ```
 
 An installed template is available to the `use` command as `[templatename]`. If no templatename is given, the templates directory name is used as a name.
 
-```bash
+```
 ~$ boil use pbt
 ```
 
 If you want to install a bunch of project templates at once, you can use the `-r` flag on the top-level folder, to indicate to **parboil**, that all subfolders (with a valid `project.json` file) should be installed.
 
-```bash
+```
 ~$ boil install -r ~/parboil-templates
 [✓] Installed flask-project to local repository
 [✓] Installed click-project to local repository
@@ -57,7 +57,7 @@ If you want to install a bunch of project templates at once, you can use the `-r
 
 This also works with GitHub:
 
-```bash
+```
 ~$ boil install -d -r jneug/parboil-templates
 [✓] Installed ab to local repository
 [✓] Installed cu to local repository
