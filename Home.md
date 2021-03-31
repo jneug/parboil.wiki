@@ -2,18 +2,22 @@
 
 ## Introduction
 
+**parboil** was created after I switched to a new MacBook Pro with M1 chip and [boilr](https://github.com/tmrts/boilr) stopped working for me. Since I wanted to learn how to publish on PYPI anyways, I decided to rewrite `boilr` in Python.
+
 ## Commands
 
 Use `boil --help` to show all available commands. Or view help for a specific command with `boil <command> --help`. `boil --version` shows version information.
 
 ## General options
 
-The following options can always be passed to the `boil` command to change the configuration file or path to the local repository.
+The following options can always be passed to the `boil` command to change the configuration file or the path to the local repository.
 
 - `-c` / `--config <filepath>` - Passes a config file to use for this run instead of the default (`~/.config/parboil/config.json`).
 - `--tpldir <dirpath>` - Sets the local repository path to load project templates from.
 
-## install / uninstall
+## install
+
+To use a template you need to install it to the local repository first.
 
 ```bash
 boil install <source> [templatename]
@@ -23,6 +27,45 @@ Options:
 - `-f` / `--force` - Omits the confirmation prompt to overwrite an existing template by the same name.
 - `-d` / `--download` - Treats `source` as the name of a GitHub repository instead of a local directory.
 - `-r` / `--repo` - Installs a directory of project templates. Each directory inside `source` is installed to the local repository. For now this implies `-f`. Is `source` a GitHub repository, the templates can't be updated via `boil update`.
+
+```bash
+~$ boil install local/path/to/template tpl
+[✓] Installed tpl to local repository
+```
+
+Templates can be installed from a local directory or an GitHub repository. You can install from GitHub with the repository name (for example `jneug/parboil-template`) by using the `-d` flag. (Otherwise **parboil** will assume `jneug/parboil-template` is a local directory.) If you provide a full repository url (`https://github.com/jneug/parboil`) the `-d` flag is not necessary.
+
+```bash
+~$ boil install -d jneug/parboil-template pbt
+[✓] Installed pbt to local repository
+```
+
+An installed template is available to the `use` command as `[templatename]`. If no templatename is given, the templates directory name is used as a name.
+
+```bash
+~$ boil use pbt
+```
+
+If you want to install a bunch of project templates at once, you can use the `-r` flag on the top-level folder, to indicate to **parboil**, that all subfolders (with a valid `project.json` file) should be installed.
+
+```bash
+~$ boil install -r ~/parboil-templates
+[✓] Installed flask-project to local repository
+[✓] Installed click-project to local repository
+[✓] Installed pychram-module to local repository
+```
+
+This also works with GitHub:
+
+```bash
+~$ boil install -d -r jneug/parboil-templates
+[✓] Installed ab to local repository
+[✓] Installed cu to local repository
+[✓] Installed kl to local repository
+```
+
+
+## uninstall
 
 To delete a package from the local repository use the `uninstall` command. This will simply remove the template directory and its content from the repository.
 
