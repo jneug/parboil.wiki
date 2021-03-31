@@ -99,6 +99,15 @@ To speed up template creation for commonly used templates, you can provide value
 1. In your **parboil** config file (usually `~/.config/parboil/config.json`) add a `prefilled` key with a dictionary of key/value pairs.
 2. Pass the key/value pairs to `boil use` with the `-v` option.
 
+```json
+{
+        "prefilled": {
+                "Autor": "J. Neugebauer",
+                "Kuerzel": "Ngb"
+        }
+}
+```
+
 ## list
 The `list` command will show all available project templates in the local repository.
 
