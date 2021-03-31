@@ -95,11 +95,15 @@ Depending on the value of `Version` either the file `version-a.py` or `version-b
 Sometimes this is not the desired behavior. For example your project template might look like this:
 
 ```
-template
-  test
-    .gitkeep
-  package.py
-project.json
+├──template
+│  └──{% time '%Y-%m-%d' %}_{{ Title|sluggify }}.md
+└──project.json
+.
+├──template
+│  ├──test
+│  │  └──.gitkeep
+│  └──package.py
+└──project.json
 ```
 
 `.gitkeep` is an empty file by design, but Parboil will skip it anyway. To keep the file in the final boilerplate output, add the following to `project.json`:
