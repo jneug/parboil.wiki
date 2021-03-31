@@ -95,9 +95,6 @@ Depending on the value of `Version` either the file `version-a.py` or `version-b
 Sometimes this is not the desired behavior. For example your project template might look like this:
 
 ```
-├──template
-│  └──{% time '%Y-%m-%d' %}_{{ Title|sluggify }}.md
-└──project.json
 .
 ├──template
 │  ├──test
@@ -121,6 +118,24 @@ Sometimes this is not the desired behavior. For example your project template mi
 ## Includes
 
 Next to the `template` folder you can create an `includes` folder. Files placed in there are not included by default, but can be included from other template files. This is useful for [template inheritance](https://jinja.palletsprojects.com/en/2.11.x/templates/#template-inheritance) or [template inclusion](https://jinja.palletsprojects.com/en/2.11.x/templates/#include). Just prefix the filename with `includes:` and Parboil will look for it in the `includes` folder.
+
+```
+.
+├──includes
+│  └──base.html
+├──template
+│  ├──page_1.html
+│  └──page_2.html
+└──project.json
+```
+
+`template/page_1.html`
+
+```
+{% extends "includes:base.html" %}
+
+Some content
+```
 
 ### Extending a base template
 
