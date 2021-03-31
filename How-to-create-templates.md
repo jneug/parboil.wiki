@@ -4,9 +4,9 @@ Project templates are folders with a simple structure:
 
 ```
 blog-article
-    template
-        {% time '%Y-%m-%d' %}_{{ Title|sluggify }}.md
-    project.json
+├──template
+│  ├──{% time '%Y-%m-%d' %}_{{ Title|sluggify }}.md
+└──project.json
 ```
 
 This defines a template named `blog-article` that creates a file named with the current date and the sluggified title for the blog post (`2021-03-03_how-to-write-a-template.md`). The content of `{% time '%Y-%m-%d' %}_{{ Title|sluggify }}.md` might look like this:
